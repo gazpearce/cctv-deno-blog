@@ -1,0 +1,38 @@
+name: Deploy to Deno Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "deno/**"
+      - "deno.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.161.1"
+          extended: true
+
+      - name: Build
+        run: hugo --minify
+
+      - name: Deploy to Deno Deploy
+        uses: denoland/deployctl@v1
+        with:
+          project: cctv-deno-blog
+          entrypoint: deno/main.ts
+          root: "."

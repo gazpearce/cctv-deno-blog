@@ -1,0 +1,13 @@
+{
+  "deploy": {
+    "project": "cctv-deno-blog",
+    "entrypoint": "deno/main.ts",
+    "exclude": [
+      "**/*.md",
+      "content/**",
+      "themes/**",
+      ".git/**",
+      "node_modules/**"
+    ]
+  }
+}

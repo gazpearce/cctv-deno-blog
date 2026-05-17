@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://cctv-deno-blog.gazpearce.deno.net/sitemap.xml
